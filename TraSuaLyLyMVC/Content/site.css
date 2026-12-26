@@ -1,0 +1,187 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: linear-gradient(135deg, #F3CEDF 0%, #ECD8E8 48%, #E6CBE0 100%);
+    color: #1F2937;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(244, 143, 184, 0.30) 0%, transparent 46%),
+        radial-gradient(circle at 86% 14%, rgba(216, 180, 226, 0.32) 0%, transparent 48%),
+        radial-gradient(circle at 75% 86%, rgba(249, 168, 212, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 20% 82%, rgba(251, 207, 232, 0.30) 0%, transparent 46%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.bright-pastel-banner {
+    background: linear-gradient(120deg, #FBE2EE 0%, #FFF3F8 55%, #F9DCEB 100%);
+}
+
+.glass-card {
+    background: rgba(255, 250, 252, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 16px 38px -12px rgba(157, 23, 77, 0.16), 0 4px 14px -2px rgba(190, 24, 93, 0.08);
+}
+
+.page-enter {
+    animation: smoothScreenEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes smoothScreenEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.stagger-card {
+    opacity: 0;
+    animation: cardReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+@keyframes cardReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.stagger-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 38px -12px rgba(236, 72, 153, 0.2), 0 8px 16px -4px rgba(244, 114, 182, 0.1);
+}
+
+.product-img-zoom {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stagger-card:hover .product-img-zoom {
+    transform: scale(1.06);
+}
+
+.btn-smooth {
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-smooth:hover {
+    transform: translateY(-2px);
+}
+
+.btn-smooth:active {
+    transform: translateY(0) scale(0.96);
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0px) rotate(1.5deg); }
+    50% { transform: translateY(-8px) rotate(-1deg); }
+}
+
+.floating-cup {
+    animation: gentleFloat 4.5s ease-in-out infinite;
+}
+
+@keyframes badgeBounce {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.42); }
+    65% { transform: scale(0.88); }
+    100% { transform: scale(1); }
+}
+
+.badge-pop {
+    animation: badgeBounce 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cartBump {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    30% { transform: scale(1.08) rotate(-4deg); }
+    60% { transform: scale(1.04) rotate(3deg); }
+}
+
+.cart-bump {
+    animation: cartBump 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flying-cart-item {
+    position: fixed;
+    z-index: 9999;
+    width: 64px;
+    height: 64px;
+    border-radius: 9999px;
+    object-fit: cover;
+    border: 3px solid #ffffff;
+    box-shadow: 0 12px 28px rgba(236, 72, 153, 0.42);
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.cart-toast-card {
+    transform: translateY(18px) scale(0.96);
+    opacity: 0;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.cart-toast-card.show {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.receipt-zigzag-top {
+    background:
+        linear-gradient(-45deg, #ffffff 10px, transparent 0),
+        linear-gradient(45deg, #ffffff 10px, transparent 0);
+    background-position: left-bottom;
+    background-repeat: repeat-x;
+    background-size: 20px 20px;
+    height: 20px;
+    width: 100%;
+}
+
+.receipt-zigzag-bottom {
+    background:
+        linear-gradient(-135deg, #ffffff 10px, transparent 0),
+        linear-gradient(135deg, #ffffff 10px, transparent 0);
+    background-position: left-top;
+    background-repeat: repeat-x;
+    background-size: 20px 20px;
+    height: 20px;
+    width: 100%;
+}
+
+@media print {
+    .no-print, #snow-canvas {
+        display: none !important;
+    }
+    body {
+        background: #fff !important;
+    }
+}

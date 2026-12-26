@@ -1,0 +1,166 @@
+@using System.Collections.Generic
+@using System.Linq
+@using TraSuaLyLyMVC.Models
+@{
+    var cart = Session["Cart"] as List<CartItem>;
+    int cartCount = cart != null ? cart.Sum(c => c.Quantity) : 0;
+    bool isLoggedIn = Session["UserID"] != null;
+    string currentUser = Session["Username"] as string;
+    string currentRole = Session["Role"] as string;
+    bool isAdmin = string.Equals(currentRole, "Admin", System.StringComparison.OrdinalIgnoreCase);
+    string currentController = ViewContext.RouteData.Values["controller"] != null
+        ? ViewContext.RouteData.Values["controller"].ToString()
+        : string.Empty;
+    string currentAction = ViewContext.RouteData.Values["action"] != null
+        ? ViewContext.RouteData.Values["action"].ToString()
+        : string.Empty;
+    bool isProductPage = string.Equals(currentController, "Product", System.StringComparison.OrdinalIgnoreCase);
+    bool isOrderPage = string.Equals(currentController, "Cart", System.StringComparison.OrdinalIgnoreCase)
+        && (string.Equals(currentAction, "OrderHistory", System.StringComparison.OrdinalIgnoreCase)
+            || string.Equals(currentAction, "Invoice", System.StringComparison.OrdinalIgnoreCase));
+    bool isCartPage = string.Equals(currentController, "Cart", System.StringComparison.OrdinalIgnoreCase) && !isOrderPage;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Trà Sữa LyLy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <script src="https://unpkg.com/@Html.Raw("@phosphor-icons/web")"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif']
+                    },
+                    colors: {
+                        lyly: {
+                            50: '#FFF8FA',
+                            100: '#FFEEF5',
+                            200: '#FCE0EC',
+                            300: '#F9C2DA',
+                            400: '#F48FB8',
+                            500: '#EC4899',
+                            600: '#DB2777',
+                            700: '#BE185D',
+                            800: '#9D174D',
+                            900: '#831843'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="@Url.Content("~/Content/site.css")" rel="stylesheet" />
+</head>
+<body class="antialiased selection:bg-lyly-500 selection:text-white flex flex-col min-h-screen">
+    <canvas id="snow-canvas" class="no-print"></canvas>
+
+    <header class="no-print sticky top-0 z-40 backdrop-blur-md bg-[#FFF1F6]/90 border-b border-pink-200/80 shadow-sm shadow-pink-900/5 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="@(isLoggedIn ? Url.Action("Index", "Product") : Url.Action("Login", "Account"))" class="flex items-center gap-3.5 group">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-400 to-lyly-600 flex items-center justify-center text-white shadow-md shadow-pink-400/30 group-hover:scale-105 transition duration-300">
+                    <i class="ph-fill ph-coffee text-2xl"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-xl sm:text-2xl text-lyly-800 tracking-tight block leading-none">
+                        Trà Sữa LyLy
+                    </span>
+                    <span class="text-xs text-lyly-600 font-semibold tracking-wide block mt-1">
+                        Ngọt Ngào Từng Giọt Trà Tươi
+                    </span>
+                </div>
+            </a>
+
+            <nav class="hidden sm:flex items-center gap-2">
+                <a href="@Url.Action("Index", "Product")"
+                   class="px-4 py-2 rounded-xl text-sm font-bold transition @(isProductPage ? "bg-lyly-100 text-lyly-800 border border-pink-200" : "text-gray-700 hover:bg-lyly-50 hover:text-lyly-700")">
+                    <i class="ph-bold ph-tea-bag mr-1"></i> Thực Đơn
+                </a>
+                <a href="@Url.Action("Index", "Cart")"
+                   class="px-4 py-2 rounded-xl text-sm font-bold transition @(isCartPage ? "bg-lyly-100 text-lyly-800 border border-pink-200" : "text-gray-700 hover:bg-lyly-50 hover:text-lyly-700")">
+                    <i class="ph-bold ph-shopping-bag-open mr-1"></i> Giỏ Hàng
+                </a>
+                @if (isLoggedIn)
+                {
+                    <a href="@Url.Action("OrderHistory", "Cart")"
+                       class="px-4 py-2 rounded-xl text-sm font-bold transition @(isOrderPage ? "bg-lyly-100 text-lyly-800 border border-pink-200" : "text-gray-700 hover:bg-lyly-50 hover:text-lyly-700")">
+                        <i class="ph-bold ph-receipt mr-1"></i> Đơn Hàng
+                    </a>
+                }
+            </nav>
+
+            <div class="flex items-center gap-3 sm:gap-4">
+                @if (isLoggedIn)
+                {
+                    <div class="hidden md:flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-lyly-50 border border-pink-200/80 text-sm">
+                        <div class="w-8 h-8 rounded-full bg-pink-100 text-lyly-700 flex items-center justify-center font-bold text-xs shadow-sm">
+                            <i class="ph-fill ph-user"></i>
+                        </div>
+                        <div class="leading-tight">
+                            <span class="text-[11px] text-gray-500 block font-medium">@(isAdmin ? "Quản trị viên" : "Khách hàng")</span>
+                            <strong class="text-lyly-900 font-bold">@currentUser</strong>
+                        </div>
+                        <a href="@Url.Action("Logout", "Account")" title="Đăng xuất"
+                           class="ml-1 inline-flex items-center gap-1 text-xs font-bold text-red-600 hover:text-white hover:bg-red-500 px-2.5 py-1.5 rounded-lg transition">
+                            <i class="ph-bold ph-sign-out text-sm"></i>
+                            <span>Đăng Xuất</span>
+                        </a>
+                    </div>
+
+                    <a id="header-cart-btn" href="@Url.Action("Index", "Cart")"
+                       class="btn-smooth relative inline-flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-lyly-600 hover:from-pink-600 hover:to-lyly-700 text-white font-bold text-sm shadow-lg shadow-pink-500/25">
+                        <i class="ph-fill ph-shopping-bag-open text-lg"></i>
+                        <span class="hidden sm:inline">Xem giỏ hàng</span>
+                        <span id="header-cart-badge" class="inline-flex items-center justify-center min-w-[24px] h-6 px-1.5 rounded-full bg-white text-lyly-700 font-extrabold text-xs shadow-sm">
+                            @cartCount
+                        </span>
+                    </a>
+                }
+                else
+                {
+                    <a href="@Url.Action("Login", "Account")"
+                       class="btn-smooth inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-lyly-600 hover:from-pink-600 hover:to-lyly-700 text-white font-bold text-sm shadow-lg shadow-pink-500/25">
+                        <i class="ph-bold ph-sign-in text-base"></i>
+                        <span>Đăng Nhập</span>
+                    </a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 page-enter">
+        @RenderBody()
+    </main>
+
+    <div id="cart-toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    @if (TempData["ToastMessage"] != null)
+    {
+        <div id="server-toast" class="no-print fixed bottom-5 right-5 z-50 transition-all duration-300">
+            <div class="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-white/95 backdrop-blur-md text-lyly-900 text-sm font-bold shadow-xl shadow-pink-500/15 border border-pink-200">
+                <div class="w-8 h-8 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+                    <i class="ph-fill ph-check-circle text-lg"></i>
+                </div>
+                <span>@TempData["ToastMessage"]</span>
+            </div>
+        </div>
+    }
+
+    <footer class="no-print relative z-10 mt-auto py-6 border-t border-pink-300/60 bg-[#FFF1F6]/85 backdrop-blur-sm text-center text-xs text-gray-700">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>&copy; @System.DateTime.Now.Year - <strong class="text-lyly-700">Trà Sữa LyLy</strong> &ndash; Ứng dụng Web Bán Trà Sữa (ASP.NET MVC &amp; Entity Framework)</span>
+            <span>Ngọt ngào hương vị trà sữa truyền thống &amp; hiện đại</span>
+        </div>
+    </footer>
+
+    <script src="@Url.Content("~/Scripts/snow.js")"></script>
+    <script src="@Url.Content("~/Scripts/cart.js")"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

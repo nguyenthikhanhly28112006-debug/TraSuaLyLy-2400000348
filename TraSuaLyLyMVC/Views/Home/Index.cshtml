@@ -1,0 +1,86 @@
+﻿@{
+    ViewBag.Title = "Trang Chủ";
+}
+
+<section class="py-4 sm:py-8">
+    <div class="glass-card rounded-3xl border border-pink-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center">
+            <span class="inline-flex items-center gap-1.5 w-fit px-3.5 py-1.5 rounded-full bg-lyly-100 text-lyly-700 border border-pink-200 text-xs font-bold tracking-wide uppercase mb-4">
+                <i class="ph-fill ph-sparkle text-pink-500"></i>
+                ASP.NET MVC 5 &amp; Entity Framework 6
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-lyly-900 leading-tight">
+                Trà Sữa LyLy &ndash; Ngọt Ngào Từng Giọt Trà Tươi
+            </h1>
+            <p class="text-gray-600 text-sm sm:text-base leading-relaxed mt-4 max-w-xl">
+                Hệ thống đặt mua trà sữa trực tuyến tại <strong>Trà Sữa LyLy</strong>.
+                Khám phá thực đơn trà sữa trân châu đường đen, matcha kem cheese, trà sữa dâu tây và đặt hàng chỉ với vài cú nhấp chuột.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+                <a href="@Url.Action("Index", "Product")"
+                   class="btn-smooth inline-flex items-center gap-2.5 px-6 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-lyly-600 hover:from-pink-600 hover:to-lyly-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-pink-500/25">
+                    <i class="ph-fill ph-coffee text-xl"></i>
+                    <span>Xem Thực Đơn Ngay</span>
+                    <i class="ph-bold ph-arrow-right"></i>
+                </a>
+                <a href="@Url.Action("Index", "Cart")"
+                   class="btn-smooth inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-lyly-100 hover:bg-lyly-200 text-lyly-800 border border-pink-200 font-bold text-sm sm:text-base">
+                    <i class="ph-fill ph-shopping-bag-open text-xl text-pink-600"></i>
+                    <span>Giỏ Hàng Của Bạn</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="lg:col-span-5 bright-pastel-banner p-8 sm:p-10 flex flex-col items-center justify-center border-t lg:border-t-0 lg:border-l border-pink-200/60">
+            <div class="floating-cup w-60 h-60 sm:w-72 sm:h-72 rounded-3xl overflow-hidden border-4 border-white shadow-xl shadow-pink-500/15 bg-white">
+                <img src="https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=650&q=85"
+                     alt="Trà Sữa LyLy"
+                     class="w-full h-full object-cover"
+                     onerror="this.src='https://placehold.co/500x500/FFEEF5/BE185D?text=Tra+Sua+LyLy'" />
+            </div>
+            <div class="mt-6 grid grid-cols-2 gap-3 w-full max-w-xs text-xs font-semibold text-lyly-800">
+                <div class="bg-white/85 rounded-2xl p-3 border border-pink-200/70 text-center">
+                    <i class="ph-fill ph-check-circle text-pink-500 text-lg block mb-1"></i>
+                    Nguyên liệu tự nhiên
+                </div>
+                <div class="bg-white/85 rounded-2xl p-3 border border-pink-200/70 text-center">
+                    <i class="ph-fill ph-heart text-pink-500 text-lg block mb-1"></i>
+                    Pha chế tươi mỗi ngày
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-3xl border border-pink-200/70 p-6">
+            <div class="w-11 h-11 rounded-2xl bg-lyly-100 text-lyly-700 flex items-center justify-center mb-4">
+                <i class="ph-fill ph-lock-key text-2xl"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-gray-900">1. Đăng Nhập Hệ Thống</h3>
+            <p class="text-sm text-gray-600 mt-2">
+                Đăng nhập nhanh chóng và bảo mật để xem thực đơn, quản lý giỏ hàng và lưu lịch sử đặt món.
+            </p>
+        </div>
+
+        <div class="glass-card rounded-3xl border border-pink-200/70 p-6">
+            <div class="w-11 h-11 rounded-2xl bg-lyly-100 text-lyly-700 flex items-center justify-center mb-4">
+                <i class="ph-fill ph-shopping-cart-simple text-2xl"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-gray-900">2. Thực Đơn &amp; Giỏ Hàng</h3>
+            <p class="text-sm text-gray-600 mt-2">
+                Xem danh sách trà sữa, chi tiết món, lọc danh mục, thêm/tăng giảm/gỡ bỏ sản phẩm trong giỏ hàng tự động tính tổng tiền.
+            </p>
+        </div>
+
+        <div class="glass-card rounded-3xl border border-pink-200/70 p-6">
+            <div class="w-11 h-11 rounded-2xl bg-lyly-100 text-lyly-700 flex items-center justify-center mb-4">
+                <i class="ph-fill ph-receipt text-2xl"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-gray-900">3. Thanh Toán &amp; Xuất Hóa Đơn</h3>
+            <p class="text-sm text-gray-600 mt-2">
+                Thanh toán nhanh gọn, lưu thông tin đơn hàng đầy đủ và xuất hóa đơn chi tiết hỗ trợ in ấn.
+            </p>
+        </div>
+    </div>
+</section>

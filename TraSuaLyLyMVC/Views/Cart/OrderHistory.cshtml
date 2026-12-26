@@ -1,0 +1,78 @@
+﻿@model IEnumerable<TraSuaLyLyMVC.Models.Order>
+@{
+    ViewBag.Title = "Lịch Sử Đơn Hàng";
+}
+
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <div>
+        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-lyly-100 border border-pink-200 text-lyly-800">
+            Lịch sử mua hàng
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-2">
+            Lịch Sử Đơn Hàng Đã Thanh Toán
+        </h1>
+    </div>
+
+    <a href="@Url.Action("Index", "Product")"
+       class="btn-smooth inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-lyly-100 text-lyly-800 border border-pink-200 font-bold text-sm shadow-sm">
+        <i class="ph-bold ph-arrow-left"></i>
+        <span>Quay lại thực đơn</span>
+    </a>
+</div>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="glass-card rounded-3xl p-12 text-center border border-pink-200/80 max-w-xl mx-auto my-8">
+        <div class="w-16 h-16 rounded-full bg-lyly-100 text-pink-500 flex items-center justify-center mx-auto mb-4">
+            <i class="ph-duotone ph-receipt text-3xl"></i>
+        </div>
+        <h3 class="text-xl font-extrabold text-gray-900">Chưa có đơn hàng nào</h3>
+        <p class="text-sm text-gray-600 mt-2 mb-6">
+            Hãy đặt món trà sữa đầu tiên của bạn để xem hóa đơn lưu tại đây nhé!
+        </p>
+        <a href="@Url.Action("Index", "Product")"
+           class="btn-smooth px-6 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-lyly-600 text-white font-bold text-sm inline-flex items-center gap-2">
+            <i class="ph-bold ph-coffee"></i>
+            <span>Đi tới thực đơn</span>
+        </a>
+    </div>
+}
+else
+{
+    <div class="glass-card rounded-3xl border border-pink-200/80 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bright-pastel-banner border-b border-pink-200 text-xs uppercase text-lyly-900">
+                        <th class="py-4 px-6">Mã đơn</th>
+                        <th class="py-4 px-6">Tài khoản (UserID)</th>
+                        <th class="py-4 px-6">Ngày thanh toán</th>
+                        <th class="py-4 px-6 text-right">Tổng tiền</th>
+                        <th class="py-4 px-6 text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-pink-100 bg-white/95 text-sm">
+                    @foreach (var order in Model)
+                    {
+                        string uName = order.User != null ? order.User.Username : ("User #" + order.UserID);
+                        <tr class="hover:bg-lyly-50/70 transition">
+                            <td class="py-4 px-6 font-extrabold text-lyly-700">#@order.OrderID</td>
+                            <td class="py-4 px-6 font-semibold text-gray-800">@uName (ID: @order.UserID)</td>
+                            <td class="py-4 px-6 text-gray-600">@order.OrderDate.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                            <td class="py-4 px-6 text-right font-extrabold text-lyly-600">
+                                @string.Format("{0:N0} VNĐ", order.TotalAmount)
+                            </td>
+                            <td class="py-4 px-6 text-center">
+                                <a href="@Url.Action("Invoice", "Cart", new { id = order.OrderID })"
+                                   class="btn-smooth inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-lyly-100 hover:bg-lyly-200 text-lyly-800 border border-pink-200 font-bold text-xs">
+                                    <i class="ph-bold ph-eye"></i>
+                                    <span>Xem hóa đơn</span>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

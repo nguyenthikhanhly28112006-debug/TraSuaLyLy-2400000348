@@ -1,0 +1,106 @@
+﻿@model TraSuaLyLyMVC.Models.LoginViewModel
+@{
+    ViewBag.Title = "Đăng Nhập Hệ Thống";
+}
+
+<section class="min-h-[75vh] flex items-center justify-center py-4">
+    <div class="w-full max-w-4xl glass-card rounded-3xl border border-pink-200/80 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-5 bright-pastel-banner text-lyly-900 p-8 flex flex-col justify-between relative overflow-hidden border-b md:border-b-0 md:border-r border-pink-200/60">
+            <div class="relative z-10">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 text-lyly-700 border border-pink-200 text-xs font-bold tracking-wide uppercase mb-4 shadow-sm">
+                    <i class="ph-fill ph-sparkle text-pink-500"></i> Sweet &amp; Fresh Tea
+                </span>
+                <h1 class="text-3xl font-extrabold text-lyly-900 leading-tight mb-2">
+                    Trà Sữa LyLy
+                </h1>
+                <p class="text-lyly-800/80 text-sm leading-relaxed font-medium">
+                    Tiệm trà sữa thủ công với lá trà ủ tươi mỗi ngày, sữa tươi thanh trùng và trân châu dẻo mềm ngọt ngào.
+                </p>
+            </div>
+
+            <div class="my-6 flex justify-center relative z-10">
+                <div class="floating-cup w-48 h-48 rounded-3xl overflow-hidden border-4 border-white shadow-xl shadow-pink-500/15 bg-white">
+                    <img src="https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=600&q=85"
+                         alt="Trà Sữa LyLy"
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/400x400/FFEEF5/BE185D?text=Tra+Sua+LyLy'" />
+                </div>
+            </div>
+
+            <div class="relative z-10 text-xs text-lyly-800 flex items-center justify-between border-t border-pink-200/80 pt-4 font-semibold">
+                <span class="flex items-center gap-1">
+                    <i class="ph-fill ph-check-circle text-pink-500"></i> Nguyên liệu tự nhiên
+                </span>
+                <span class="flex items-center gap-1">
+                    <i class="ph-fill ph-heart text-pink-500"></i> Pha chế tươi mới
+                </span>
+            </div>
+        </div>
+
+        <div class="md:col-span-7 p-8 sm:p-10 flex flex-col justify-center bg-white/95">
+            <div class="mb-6">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-lyly-700 bg-lyly-100 border border-pink-200 px-3 py-1 rounded-full mb-2">
+                    Quản Lý Tiệm Trà Sữa
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">
+                    Đăng Nhập Hệ Thống
+                </h2>
+                <p class="text-sm text-gray-600 mt-1">
+                    Vui lòng đăng nhập để xem thực đơn trà sữa và đặt món yêu thích.
+                </p>
+            </div>
+
+            @if (ViewBag.ErrorMessage != null)
+            {
+                <div class="mb-5 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-2.5 font-medium">
+                    <i class="ph-fill ph-warning-circle text-lg shrink-0"></i>
+                    <span>@ViewBag.ErrorMessage</span>
+                </div>
+            }
+
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { @class = "space-y-5" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.ReturnUrl)
+
+                <div>
+                    <label for="Username" class="block text-sm font-bold text-gray-800 mb-2">
+                        Tên đăng nhập
+                    </label>
+                    <div class="relative">
+                        <i class="ph-bold ph-user absolute left-4 top-1/2 -translate-y-1/2 text-pink-500 text-lg"></i>
+                        @Html.TextBoxFor(m => m.Username, new
+                        {
+                            id = "login-username",
+                            required = "required",
+                            placeholder = "Nhập tên đăng nhập...",
+                            @class = "w-full pl-11 pr-4 py-3.5 rounded-2xl bg-lyly-50 border border-pink-200 focus:border-pink-500 focus:bg-white focus:ring-4 focus:ring-pink-500/15 outline-none transition font-semibold text-gray-900"
+                        })
+                    </div>
+                </div>
+
+                <div>
+                    <label for="Password" class="block text-sm font-bold text-gray-800 mb-2">
+                        Mật khẩu
+                    </label>
+                    <div class="relative">
+                        <i class="ph-bold ph-lock-key absolute left-4 top-1/2 -translate-y-1/2 text-pink-500 text-lg"></i>
+                        @Html.PasswordFor(m => m.Password, new
+                        {
+                            id = "login-password",
+                            required = "required",
+                            placeholder = "Nhập mật khẩu...",
+                            @class = "w-full pl-11 pr-4 py-3.5 rounded-2xl bg-lyly-50 border border-pink-200 focus:border-pink-500 focus:bg-white focus:ring-4 focus:ring-pink-500/15 outline-none transition font-semibold text-gray-900"
+                        })
+                    </div>
+                </div>
+
+                <button type="submit"
+                        class="btn-smooth w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-pink-500 to-lyly-600 hover:from-pink-600 hover:to-lyly-700 text-white font-bold text-base shadow-lg shadow-pink-500/25 flex items-center justify-center gap-2">
+                    <span>Đăng Nhập</span>
+                    <i class="ph-bold ph-arrow-right"></i>
+                </button>
+            }
+        </div>
+    </div>
+</section>

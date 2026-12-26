@@ -1,0 +1,125 @@
+﻿@model IEnumerable<TraSuaLyLyMVC.Models.Product>
+@using System.Collections.Generic
+@using System.Linq
+@using TraSuaLyLyMVC.Models
+@{
+    ViewBag.Title = "Thực Đơn Trà Sữa";
+    string selectedCategory = ViewBag.SelectedCategory as string ?? "all";
+    int totalProducts = ViewBag.TotalProducts != null ? (int)ViewBag.TotalProducts : Model.Count();
+    var cart = Session["Cart"] as List<CartItem>;
+    int cartCount = cart != null ? cart.Sum(c => c.Quantity) : 0;
+    int cardIndex = 0;
+}
+
+<div class="rounded-3xl bright-pastel-banner border border-pink-200/80 p-6 sm:p-8 mb-8 shadow-lg shadow-pink-500/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 border border-pink-200 text-lyly-700 text-xs font-bold mb-3 shadow-sm">
+            <i class="ph-fill ph-sparkle text-pink-500"></i>
+            <span>Thực đơn Trà Sữa LyLy</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-lyly-900 tracking-tight">
+            Danh Sách Sản Phẩm Trà Sữa
+        </h1>
+        <p class="text-lyly-800/80 text-sm sm:text-base mt-1.5 max-w-2xl font-medium">
+            Thưởng thức các món trà sữa trân châu đường đen, matcha kem cheese, trà sữa dâu tây và hồng trà sữa tươi mát tại Trà Sữa LyLy.
+        </p>
+    </div>
+
+    <div class="shrink-0 w-full md:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <a href="@Url.Action("Index", "Cart")"
+           class="btn-smooth w-full md:w-auto inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-white hover:bg-lyly-50 text-lyly-800 border border-pink-200 font-extrabold text-sm shadow-md shadow-pink-500/10">
+            <i class="ph-fill ph-shopping-cart-simple text-xl text-pink-500"></i>
+            <span>Xem giỏ hàng</span>
+            <span id="banner-cart-badge" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-pink-500 to-lyly-600 text-white text-xs font-extrabold">
+                @cartCount món
+            </span>
+        </a>
+        <a href="@Url.Action("Logout", "Account")"
+           class="btn-smooth md:hidden inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-red-50 text-red-600 border border-red-200 font-bold text-sm">
+            <i class="ph-bold ph-sign-out"></i>
+            <span>Đăng Xuất</span>
+        </a>
+    </div>
+</div>
+
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <div class="flex flex-wrap items-center gap-2.5">
+        <a href="@Url.Action("Index", "Product", new { category = "all" })"
+           class="btn-smooth px-4 py-2.5 rounded-xl text-sm font-bold @(string.Equals(selectedCategory, "all", System.StringComparison.OrdinalIgnoreCase) ? "bg-gradient-to-r from-pink-500 to-lyly-600 text-white shadow-sm shadow-pink-500/20" : "bg-white hover:bg-lyly-100 text-gray-700 border border-pink-200")">
+            Tất cả món (@totalProducts)
+        </a>
+        <a href="@Url.Action("Index", "Product", new { category = "Best Seller" })"
+           class="btn-smooth px-4 py-2.5 rounded-xl text-sm font-bold @(string.Equals(selectedCategory, "Best Seller", System.StringComparison.OrdinalIgnoreCase) ? "bg-gradient-to-r from-pink-500 to-lyly-600 text-white shadow-sm shadow-pink-500/20" : "bg-white hover:bg-lyly-100 text-gray-700 border border-pink-200")">
+            Best Seller
+        </a>
+        <a href="@Url.Action("Index", "Product", new { category = "Trà Sữa Kem Cheese" })"
+           class="btn-smooth px-4 py-2.5 rounded-xl text-sm font-bold @(string.Equals(selectedCategory, "Trà Sữa Kem Cheese", System.StringComparison.OrdinalIgnoreCase) ? "bg-gradient-to-r from-pink-500 to-lyly-600 text-white shadow-sm shadow-pink-500/20" : "bg-white hover:bg-lyly-100 text-gray-700 border border-pink-200")">
+            Trà Sữa Kem Cheese &amp; Trái Cây
+        </a>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    @foreach (var product in Model)
+    {
+        int delayMs = cardIndex * 70;
+        cardIndex++;
+        <article style="animation-delay: @(delayMs)ms"
+                 class="stagger-card group bg-white rounded-3xl border border-pink-200/80 hover:border-pink-400 shadow-sm overflow-hidden flex flex-col">
+            <a href="@Url.Action("Details", "Product", new { id = product.ProductID })"
+               class="block relative h-60 overflow-hidden bg-lyly-50">
+                @if (!string.IsNullOrWhiteSpace(product.Badge))
+                {
+                    <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-lyly-700 border border-pink-200 text-xs font-extrabold shadow-sm">
+                        @product.Badge
+                    </span>
+                }
+                <img src="@product.ImageUrl"
+                     alt="@product.Name"
+                     class="product-img-zoom w-full h-full object-cover"
+                     onerror="this.src='https://placehold.co/600x450/FFEEF5/BE185D?text=Tra+Sua+LyLy'" />
+            </a>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-pink-500 mb-1">
+                        Trà Sữa LyLy
+                    </div>
+                    <h3 class="text-lg font-extrabold text-gray-900 group-hover:text-lyly-600 transition line-clamp-1">
+                        <a href="@Url.Action("Details", "Product", new { id = product.ProductID })">
+                            @product.Name
+                        </a>
+                    </h3>
+                    <p class="text-xs text-gray-600 mt-1.5 line-clamp-2 leading-relaxed">
+                        @product.Description
+                    </p>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-pink-100">
+                    <div class="flex items-baseline justify-between mb-4">
+                        <span class="text-xs font-semibold text-gray-500">Giá tiền:</span>
+                        <span class="text-xl font-extrabold text-lyly-600">
+                            @string.Format("{0:N0} VNĐ", product.Price)
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <a href="@Url.Action("Details", "Product", new { id = product.ProductID })"
+                           class="btn-smooth flex-1 py-2.5 px-4 rounded-xl bg-lyly-50 hover:bg-lyly-100 text-lyly-800 border border-pink-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                            <i class="ph-bold ph-eye"></i>
+                            <span>Xem chi tiết</span>
+                        </a>
+                        <a href="@Url.Action("AddToCart", "Cart", new { id = product.ProductID })"
+                           data-product-img="@product.ImageUrl"
+                           data-cart-url="@Url.Action("Index", "Cart")"
+                           title="Cho vào giỏ hàng"
+                           class="js-add-to-cart btn-smooth py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-lyly-600 hover:from-pink-600 hover:to-lyly-700 text-white font-bold text-xs sm:text-sm shadow-sm shadow-pink-500/20 flex items-center justify-center gap-1">
+                            <i class="ph-bold ph-plus"></i>
+                            <span>Cho vào giỏ</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </article>
+    }
+</div>
